@@ -340,4 +340,26 @@ document.addEventListener('DOMContentLoaded', () => {
     waObserver.observe(footer);
   }
 
+
+  /* ============================================================
+     VÍDEO DO HERO (moto no túnel)
+     Só carrega se o visitante não pediu menos movimento nem
+     economia de dados. Se o arquivo faltar ou falhar, a foto fica.
+     ============================================================ */
+  const heroVideo = document.querySelector('.hero__video');
+  if (heroVideo) {
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const saveData = navigator.connection && navigator.connection.saveData;
+
+    if (reduceMotion || saveData) {
+      heroVideo.remove();
+    } else {
+      heroVideo.addEventListener('playing', () => heroVideo.classList.add('is-playing'), { once: true });
+      heroVideo.querySelector('source').addEventListener('error', () => heroVideo.remove());
+      heroVideo.preload = 'auto';
+      heroVideo.load();
+      heroVideo.play().catch(() => heroVideo.remove());
+    }
+  }
+
 });
