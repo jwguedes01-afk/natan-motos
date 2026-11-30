@@ -313,7 +313,8 @@ ul { list-style: none; }
   overflow: hidden;
 }
 
-.hero__right img {
+.hero__right img,
+.hero__video {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -321,6 +322,13 @@ ul { list-style: none; }
   object-fit: cover;
   object-position: center;
 }
+
+/* Vídeo fica invisível até começar a tocar; se faltar ou falhar, a foto continua */
+.hero__video {
+  opacity: 0;
+  transition: opacity .8s ease;
+}
+.hero__video.is-playing { opacity: 1; }
 
 .hero__right::after {
   content: '';
