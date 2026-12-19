@@ -9,7 +9,7 @@ document.addEventListener('DOMContentLoaded', () => {
      ============================================================ */
   const header    = document.getElementById('header');
   const navLinks  = document.querySelectorAll('.nav__link');
-  const sections  = document.querySelectorAll('section[id], div[id]');
+  const sections  = document.querySelectorAll('section[id]');
 
   function onScroll() {
     // Scrolled class
