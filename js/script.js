@@ -350,9 +350,8 @@ document.addEventListener('DOMContentLoaded', () => {
   if (heroVideo) {
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const saveData = navigator.connection && navigator.connection.saveData;
-    const isMobile = window.matchMedia('(max-width: 1024px)').matches;
 
-    if (reduceMotion || saveData || isMobile) {
+    if (reduceMotion || saveData) {
       heroVideo.remove();
     } else {
       heroVideo.addEventListener('playing', () => heroVideo.classList.add('is-playing'), { once: true });
