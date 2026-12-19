@@ -18,6 +18,7 @@
   }
 
   function showConsentBanner() {
+    if (document.getElementById('cookie-consent-banner')) return;
     const banner = document.createElement('div');
     banner.id = 'cookie-consent-banner';
     banner.innerHTML = `
@@ -49,9 +50,9 @@
           </div>
           <div style="display: flex; gap: 12px;">
             <button id="consent-decline" style="
-              background: transparent;
-              border: 1px solid rgba(255,255,255,0.3);
-              color: rgba(255,255,255,0.7);
+              background: #3a3a3a;
+              border: none;
+              color: white;
               padding: 10px 20px;
               border-radius: 6px;
               cursor: pointer;
@@ -84,11 +85,31 @@
     document.getElementById('consent-decline').addEventListener('click', function() {
       setCookie(CONSENT_KEY, 'declined');
       banner.remove();
+      disableGoogleAnalytics();
       // Google Analytics não será carregado
     });
   }
 
+  function disableGoogleAnalytics() {
+    // Se o Analytics já estava ativo nesta sessão, desliga e apaga os cookies _ga*
+    window['ga-disable-G-8RBGN12QKJ'] = true;
+    if (window.dataLayer) {
+      document.cookie.split(';').forEach(function(c) {
+        const name = c.split('=')[0].trim();
+        if (name.indexOf('_ga') === 0) {
+          document.cookie = name + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/';
+          document.cookie = name + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/; domain=' + location.hostname;
+        }
+      });
+      location.reload();
+    }
+  }
+
+  // Permite ao visitante rever a escolha (link no rodapé)
+  window.openCookiePreferences = function() { showConsentBanner(); };
+
   function loadGoogleAnalytics() {
+    window['ga-disable-G-8RBGN12QKJ'] = false;
     // Carregar Google Tag Manager
     const script = document.createElement('script');
     script.async = true;

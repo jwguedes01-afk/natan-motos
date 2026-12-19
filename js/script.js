@@ -362,4 +362,21 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
+  /* Mapa: carrega o iframe do Google só depois do clique (privacidade) */
+  const loadMapBtn = document.getElementById('loadMap');
+  if (loadMapBtn) {
+    loadMapBtn.addEventListener('click', () => {
+      const f = document.createElement('iframe');
+      f.src = loadMapBtn.dataset.src;
+      f.width = '100%'; f.height = '420'; f.style.border = '0';
+      f.setAttribute('allowfullscreen', ''); f.referrerPolicy = 'no-referrer-when-downgrade';
+      f.title = 'Localização Natan Motos';
+      document.getElementById('mapConsent').replaceWith(f);
+    });
+  }
+
+  /* Preferências de cookies */
+  const prefsBtn = document.getElementById('cookiePrefs');
+  if (prefsBtn) prefsBtn.addEventListener('click', () => window.openCookiePreferences && window.openCookiePreferences());
+
 });
