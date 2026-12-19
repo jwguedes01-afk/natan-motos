@@ -514,8 +514,8 @@ ul { list-style: none; }
 }
 
 .brand-name {
-  font-size: 9px;
-  color: #444;
+  font-size: 11px;
+  color: #8a8a8a;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   font-family: Arial, sans-serif;
@@ -1364,4 +1364,16 @@ ul { list-style: none; }
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+}
+
+/* Ajustes de toque no celular */
+@media (max-width: 768px) {
+  .hamburger { padding: 12px; margin-right: -12px; }
+  .footer__nav ul li a,
+  .footer__whatsapp { display: inline-block; padding: 10px 0; }
+  .footer__whatsapp { display: inline-flex; }
+  .testimonials__dot { position: relative; }
+  .testimonials__dot::after { content: ''; position: absolute; inset: -14px -6px; }
+  .whatsapp-float { width: 52px; height: 52px; bottom: 16px; right: 16px; }
+  body { padding-bottom: 0; }
 }
