@@ -358,7 +358,12 @@ document.addEventListener('DOMContentLoaded', () => {
       heroVideo.querySelector('source').addEventListener('error', () => heroVideo.remove());
       heroVideo.preload = 'auto';
       heroVideo.load();
-      heroVideo.play().catch(() => heroVideo.remove());
+      // Celulares em economia de bateria bloqueiam o autoplay: tenta de novo no primeiro toque/rolagem
+      heroVideo.play().catch(() => {
+        const retry = () => { heroVideo.play().catch(() => {}); };
+        ['touchstart', 'pointerdown', 'scroll', 'keydown'].forEach(ev =>
+          window.addEventListener(ev, retry, { once: true, passive: true }));
+      });
     }
   }
 
