@@ -1259,9 +1259,8 @@ ul { list-style: none; }
   .hero__left,
   .hero__right { flex: 1 1 100%; max-width: 100%; }
   .hero__left { padding: 40px 24px; }
-  /* Moto/vídeo precisa de altura própria quando o hero vira coluna */
-  .hero__right { flex: 0 0 auto; height: 56vw; min-height: 260px; max-height: 480px; }
-  .hero__right::after { background: linear-gradient(180deg, #000000 0%, rgba(0,0,0,.35) 25%, transparent 55%); }
+  /* No celular/tablet em coluna: sem foto nem vídeo, só o texto */
+  .hero__right { display: none; }
 }
 
 /* Mobile ≤ 768px */

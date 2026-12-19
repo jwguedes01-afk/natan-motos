@@ -44,7 +44,7 @@
           flex-wrap: wrap;
         ">
           <div style="flex: 1; min-width: 250px; color: rgba(255,255,255,0.8); font-size: 14px;">
-            <strong>🍪 Consentimento de Cookies (LGPD)</strong><br>
+            <strong>Consentimento de Cookies (LGPD)</strong><br>
             Usamos cookies e Google Analytics para melhorar sua experiência.
             <a href="/privacy.html" style="color: #c9a84c; text-decoration: none;">Leia nossa política de privacidade</a>
           </div>
